@@ -22,7 +22,10 @@ def choose_option():
     choice = int(input("Selection: "))
     if choice == 1:
         gather_data.get_data()
-        again = input("Would you like to go agian? (y/n): ")
+        again = input("Would you like to go agian? (y/N): ")
+        again = again.lower()
+        if again != "y":
+            quit()
     if choice == 2:
         filename = input("What is your name? ")
         print()
@@ -30,13 +33,17 @@ def choose_option():
         if person_data == 404:
             exit()
         print()
-        print(f"Name: {person_data["name"]}")
-        print(f"Age: {person_data["age"]}")
-        print(f"City: {person_data["city"]}")
-        print(f"Data is from the year: {person_data["current_year"]}")
+        print(f'Name: {person_data["name"]}')
+        print(f'Age: {person_data["age"]}')
+        print(f'City: {person_data["city"]}')
+        print(f'Data is from the year: {person_data["current_year"]}')
         print()
-        again = input("Would you like to go agian? (y/n): ")
-        if again == "n":
+        again = input("Would you like to go agian? (y/N): ")
+        again = again.lower()
+        if again != "y":
             quit()
+    else:
+        print("Invalid option! Try again.")
+        print()
         
 main()

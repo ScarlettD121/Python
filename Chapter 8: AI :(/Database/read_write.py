@@ -12,7 +12,7 @@ def write_to_file(data, filename):
     :param filename: Name of the file where the dictionary will be saved.
     """
     try:
-        with open(filename, 'w') as file:
+        with open(filename, 'w') as file: # The use of "with" will close the file as soon as the code inside is finished running
             json.dump(data, file)
         print("Dictionary has been successfully written to the file.")
     except Exception as e:
@@ -26,7 +26,7 @@ def read_dict_from_file(filename):
     :return: Dictionary loaded from the file.
     """
     try:
-        with open(filename, 'r') as file:
+        with open(filename, 'r') as file: # The use of "with" will close the file as soon as the code inside is finished running
             data_dict = json.load(file)
         print("Dictionary has been successfully read from the file.")
         return data_dict
